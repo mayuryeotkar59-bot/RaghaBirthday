@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Ragha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:black;
+    color:white;
+}
+
+/* VIDEO BACKGROUND */
+
+#bgVideo{
+    position:fixed;
+    right:0;
+    bottom: -1500px;
+    min-width:100%;
+    min-height:100%;
+    object-fit:cover;
+    z-index:-2;
+    opacity:0.35;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to bottom,rgba(0,0,0,0.5),rgba(0,0,0,0.9));
+    z-index:-1;
+}
+
+/* LOGIN PAGE */
+
+#loginPage{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.login-box{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(255,105,180,0.5);
+    width:350px;
+}
+
+.login-box h1{
+    font-family:'Great Vibes',cursive;
+    font-size:60px;
+    color:#ffb3d9;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    margin-bottom:20px;
+    color:#eee;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    font-size:18px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#ff4fa3;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff2e8a;
+    transform:scale(1.03);
+}
+
+#error{
+    margin-top:15px;
+    color:#ff4d4d;
+    font-weight:600;
+}
+
+/* MAIN PAGE */
+
+#mainPage{
+    display:none;
+    width:100%;
+    height:100vh;
+    overflow-y:auto;
+}
+
+/* START HERO */
+
+.start-slide{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    padding:40px 20px;
+}
+
+.hero-text{
+    text-align:center;
+    margin-top:40px;
+    z-index:2;
+}
+
+.hero-text h1{
+    font-size:75px;
+    color:#ffb3d9;
+    font-family:'Great Vibes',cursive;
+    text-shadow:0 0 20px rgba(255,182,193,0.8);
+}
+
+.hero-text p{
+    margin-top:20px;
+    font-size:22px;
+    color:#fff;
+    line-height:1.8;
+}
+
+.hero-text h2{
+    margin-top:25px;
+    font-size:35px;
+    color:#ffd6ea;
+    font-family:'Great Vibes',cursive;
+}
+
+/* FLOWER HEART */
+
+.flower-heart{
+    display:grid;
+    grid-template-columns:repeat(5,90px);
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    margin-top:30px;
+    z-index:2;
+}
+
+.flower-heart span{
+    font-size:40px;
+    text-align:center;
+}
+
+.empty{
+    visibility:hidden;
+}
+
+.center-photo{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #ffb3d9;
+    box-shadow:0 0 40px rgba(255,182,193,0.8);
+}
+
+.center-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* BALLOONS */
+
+.balloon{
+    position:absolute;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    animation:float 8s infinite ease-in-out;
+    opacity:0.8;
+}
+
+.balloon::after{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:100px;
+    background:white;
+    left:50%;
+    top:100px;
+}
+
+.balloon1{
+    background:#ff4f9f;
+    left:10%;
+    top:10%;
+}
+
+.balloon2{
+    background:#ff85c1;
+    right:10%;
+    top:15%;
+}
+
+.balloon3{
+    background:#ff6fb5;
+    left:20%;
+    bottom:10%;
+}
+
+.balloon4{
+    background:#ffc2de;
+    right:20%;
+    bottom:10%;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* SLIDER */
+
+.slider-container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    position:relative;
+    padding-bottom:60px;
+}
+
+.slide{
+    display:none;
+    animation:fade 1s ease;
+}
+
+.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.photo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.photo-grid img{
+    width:100%;
+    height:350px;
+    object-fit:contain;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,182,193,0.4);
+    transition:0.4s;
+}
+
+.photo-grid img:hover{
+    transform:scale(1.03);
+}
+
+.description{
+    margin-top:25px;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    line-height:1.9;
+    color:#f5f5f5;
+    font-size:17px;
+    backdrop-filter:blur(8px);
+}
+
+/* BUTTONS */
+
+.controls{
+    text-align:center;
+    margin-top:30px;
+}
+
+.controls button{
+    width:auto;
+    padding:12px 25px;
+    margin:10px;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:50px 20px;
+    font-family:'Great Vibes',cursive;
+    font-size:40px;
+    color:#ffb3d9;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+    position:fixed;
+    color:#ff7eb9;
+    animation:hearts 10s linear infinite;
+    opacity:0.7;
+    z-index:0;
+}
+
+@keyframes hearts{
+
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100vh) scale(1.2);
+        opacity:0;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-text h1{
+    font-size:50px;
+}
+
+.hero-text p{
+    font-size:18px;
+}
+
+.hero-text h2{
+    font-size:28px;
+}
+
+.flower-heart{
+    grid-template-columns:repeat(5,60px);
+}
+
+.flower-heart span{
+    font-size:28px;
+}
+
+.center-photo{
+    width:120px;
+    height:120px;
+}
+
+.photo-grid{
+    grid-template-columns:1fr;
+}
+
+.photo-grid img{
+    height:250px;
+}
+
+.description{
+    font-size:15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+
+<video autoplay muted loop id="bgVideo">
+    <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+    <source src="O Cheliya (PenduJatt.Com.Se).mp3" type="audio/mp3">
+</audio>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <h1>For My Ragha ❤️</h1>
+
+        <p>Enter Password To Open Your Surprise</p>
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button onclick="checkPassword()">Unlock My Heart</button>
+
+        <div id="error"></div>
+
+    </div>
+
+</div>
+
+<!-- MAIN PAGE -->
+
+<div id="mainPage">
+
+    <!-- HERO START -->
+
+    <div class="start-slide">
+
+        <div class="balloon balloon1"></div>
+        <div class="balloon balloon2"></div>
+        <div class="balloon balloon3"></div>
+        <div class="balloon balloon4"></div>
+
+        <div class="flower-heart">
+
+            <span>🌸</span>
+            <span>🌹</span>
+            <span>🌷</span>
+            <span>🌸</span>
+            <span>🌹</span>
+
+            <span>🌹</span>
+            <span class="empty"></span>
+            <span class="empty"></span>
+            <span class="empty"></span>
+            <span>🌸</span>
+
+            <span>🌷</span>
+
+            <span class="empty"></span>
+
+            <span class="center-photo">
+                <img src="mainphoto.jpg">
+            </span>
+
+            <span class="empty"></span>
+
+            <span>🌹</span>
+
+            <span>🌸</span>
+            <span class="empty"></span>
+            <span class="empty"></span>
+            <span class="empty"></span>
+            <span>🌷</span>
+
+            <span>🌹</span>
+            <span>🌸</span>
+            <span>🌷</span>
+            <span>🌹</span>
+            <span>🌸</span>
+
+        </div>
+
+        <div class="hero-text">
+
+            <h1>Happy 22nd Birthday Ragha ❤️</h1>
+
+            <p>
+                The most beautiful soul, <br>
+                the softest heart, <br>
+                and the prettiest smile in my universe ✨
+            </p>
+
+            <h2>
+                "The girl in my universe is you ❤️"
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- SLIDER -->
+
+    <div class="slider-container">
+
+        <!-- SLIDE 1 -->
+
+        <div class="slide active">
+
+            <div class="photo-grid">
+                <img src="photo1.jpeg">
+                <img src="photo2.jpeg">
+            </div>
+
+            <div class="description">
+                The first step of loving God is to love your own soul.
+                Never forget to take care of yourself.
+                Your soul deserves love, peace, and happiness always.
+            </div>
+
+        </div>
+
+        <!-- SLIDE 2 -->
+
+        <div class="slide">
+
+            <div class="photo-grid">
+                <img src="photo3.jpeg">
+                <img src="photo4.jpeg">
+            </div>
+
+            <div class="description">
+                Your smile makes everything feel beautiful.
+                Even silence feels warm when I think about you.
+                You are a feeling that stays in my heart forever.
+            </div>
+
+        </div>
+
+        <!-- SLIDE 3 -->
+
+        <div class="slide">
+
+            <div class="photo-grid">
+                <img src="photo5.jpeg">
+                <img src="photo6.jpeg">
+            </div>
+
+            <div class="description">
+                I am just a few words,
+                but you are poetry.
+                I am black and white,
+                and you are every beautiful color in my life.
+            </div>
+
+        </div>
+
+        <!-- SLIDE 4 -->
+
+        <div class="slide">
+
+            <div class="photo-grid">
+                <img src="photo7.jpeg">
+                <img src="photo8.jpeg">
+            </div>
+
+            <div class="description">
+                I didn't fall in love with you.
+                I walked into love with you,
+                choosing you in every moment,
+                and I would still choose you in every lifetime.
+            </div>
+
+        </div>
+
+        <!-- SLIDE 5 -->
+
+      <!-- SLIDE 5 -->
+
+<div class="slide">
+
+    <div class="photo-grid">
+        <img src="photo11.jpeg">
+        <img src="photo12.jpeg">
+    </div>
+
+    <div class="description">
+
+        <h2 style="
+        color:#ffb3d9;
+        margin-bottom:20px;
+        font-family:'Great Vibes',cursive;
+        font-size:50px;
+        text-align:center;
+        ">
+            A Little Piece Of My Heart ❤️
+        </h2>
+
+        <p style="
+        text-align:center;
+        line-height:2;
+        font-size:18px;
+        color:#fff;
+        ">
+
+            In every universe, <br>
+            in every lifetime, <br>
+            I would still find you... ❤️ <br><br>
+
+            Because your smile feels like peace, <br>
+            your voice feels like home, <br>
+            and your existence feels like magic ✨ <br><br>
+
+            My heart will always choose you ❤️🫂
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- SLIDE 6 -->
+
+<div class="slide">
+
+    <div class="photo-grid">
+        <img src="photo9.jpeg">
+        <img src="photo10.jpeg">
+    </div>
+
+    <div class="description">
+
+        <h2 style="color:#ffb3d9; margin-bottom:20px; font-family:'Great Vibes',cursive; font-size:45px;">
+            For You, Ragha ❤️
+        </h2>
+
+        <p>
+            Extremely thankful for seeing this through!!! <br><br>
+
+            Thank you!! <br><br>
+
+            I hope you like it, Ragha!! 
+            I don't have perfect words for you, but wishing you a very Happy Birthday, Ragha ❤️❤️!! 
+            Have a beautiful year ahead of you!!! 
+            May God always bless you 🫂🤍!! <br><br>
+
+            Always and forever, I'll be with you, 
+            always here for you, just one call away from you... 
+            Always love you, Ragha ❤️🫂!!
+        </p>
+
+    </div>
+
+</div>
+        <!-- BUTTONS -->
+
+        <div class="controls">
+            <button onclick="prevSlide()">⬅ Previous</button>
+            <button onclick="nextSlide()">Next ➡</button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        "The Girl In My Universe Is You, Ragha ❤️"
+    </div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function checkPassword(){
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "9596"){
+
+        document.getElementById("error").style.color="#7dffb8";
+
+        document.getElementById("error").innerHTML =
+        "The girl in my universe is you, Ragha ❤️";
+
+        setTimeout(()=>{
+
+            document.getElementById("loginPage").style.display="none";
+
+            document.getElementById("mainPage").style.display="block";
+
+            document.getElementById("music").play();
+
+        },2000);
+
+    }else{
+
+        document.getElementById("error").style.color="#ff4d4d";
+
+        document.getElementById("error").innerHTML =
+        "You're not loving me 💔";
+
+    }
+
+}
+
+/* SLIDES */
+
+let slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+function showSlide(index){
+
+    slides.forEach(slide=>{
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+
+}
+
+function nextSlide(){
+
+    current++;
+
+    if(current >= slides.length){
+        current = 0;
+    }
+
+    showSlide(current);
+
+}
+
+function prevSlide(){
+
+    current--;
+
+    if(current < 0){
+        current = slides.length - 1;
+    }
+
+    showSlide(current);
+
+}
+
+/* AUTO SLIDE */
+
+setInterval(()=>{
+    nextSlide();
+},8000);
+
+/* FLOATING HEARTS */
+
+for(let i=0;i<30;i++){
+
+    let heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+    heart.style.animationDelay=(Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
